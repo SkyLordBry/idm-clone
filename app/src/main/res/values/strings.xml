@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">1DM Clone</string>
+    <string name="notification_channel_progress">Downloads</string>
+    <string name="notification_channel_complete">Download complete</string>
+</resources>
