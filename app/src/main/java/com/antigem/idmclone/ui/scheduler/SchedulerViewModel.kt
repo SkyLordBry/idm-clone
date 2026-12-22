@@ -22,11 +22,6 @@ class SchedulerViewModel(application: Application) : AndroidViewModel(applicatio
     var days by mutableStateOf("2,3,4,5,6")
     var action by mutableStateOf("START_ALL")
 
-    fun setShowAdd(value: Boolean) { showAdd = value }
-    fun setHour(value: Int) { hour = value.coerceIn(0, 23) }
-    fun setMinute(value: Int) { minute = value.coerceIn(0, 59) }
-    fun setAction(value: String) { action = value }
-
     fun toggleDay(day: Int) {
         val current = days.split(',').mapNotNull { it.toIntOrNull() }.toMutableSet()
         if (day in current) current.remove(day) else current.add(day)

@@ -45,7 +45,7 @@ fun SchedulerScreen(viewModel: SchedulerViewModel = viewModel()) {
     Scaffold(
         topBar = { TopAppBar(title = { Text("Download scheduler") }) },
         floatingActionButton = {
-            FloatingActionButton(onClick = { viewModel.setShowAdd(true) }) {
+            FloatingActionButton(onClick = { viewModel.showAdd =true) }) {
                 Icon(Icons.Default.Add, "Add schedule")
             }
         }
@@ -84,21 +84,21 @@ fun SchedulerScreen(viewModel: SchedulerViewModel = viewModel()) {
 
     if (viewModel.showAdd) {
         AlertDialog(
-            onDismissRequest = { viewModel.setShowAdd(false) },
+            onDismissRequest = { viewModel.showAdd =false) },
             title = { Text("New schedule") },
             text = {
                 Column {
                     Row {
                         OutlinedTextField(
                             value = viewModel.hour.toString(),
-                            onValueChange = { viewModel.setHour(it.toIntOrNull() ?: 0) },
+                            onValueChange = { viewModel.hour =it.toIntOrNull() ?: 0) },
                             label = { Text("Hour") },
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                             modifier = Modifier.weight(1f).padding(end = 4.dp)
                         )
                         OutlinedTextField(
                             value = viewModel.minute.toString(),
-                            onValueChange = { viewModel.setMinute(it.toIntOrNull() ?: 0) },
+                            onValueChange = { viewModel.minute =it.toIntOrNull() ?: 0) },
                             label = { Text("Minute") },
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                             modifier = Modifier.weight(1f)
@@ -117,12 +117,12 @@ fun SchedulerScreen(viewModel: SchedulerViewModel = viewModel()) {
                     Row {
                         FilterChip(
                             selected = viewModel.action == "START_ALL",
-                            onClick = { viewModel.setAction("START_ALL") },
+                            onClick = { viewModel.action ="START_ALL") },
                             label = { Text("Start all") }
                         )
                         FilterChip(
                             selected = viewModel.action == "PAUSE_ALL",
-                            onClick = { viewModel.setAction("PAUSE_ALL") },
+                            onClick = { viewModel.action ="PAUSE_ALL") },
                             label = { Text("Pause all") },
                             modifier = Modifier.padding(start = 6.dp)
                         )
@@ -133,7 +133,7 @@ fun SchedulerScreen(viewModel: SchedulerViewModel = viewModel()) {
                 TextButton(onClick = { viewModel.add() }) { Text("Add") }
             },
             dismissButton = {
-                TextButton(onClick = { viewModel.setShowAdd(false) }) { Text("Cancel") }
+                TextButton(onClick = { viewModel.showAdd =false) }) { Text("Cancel") }
             }
         )
     }

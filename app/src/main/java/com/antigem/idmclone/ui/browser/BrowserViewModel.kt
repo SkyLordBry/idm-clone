@@ -151,7 +151,6 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
         currentTab?.webView?.loadUrl(url)
     }
 
-    fun setAddress(value: String) { addressBar = value }
     fun goBack() = currentTab?.webView?.goBack()
     fun goForward() = currentTab?.webView?.goForward()
     fun reload() = currentTab?.webView?.reload()
@@ -172,8 +171,6 @@ class BrowserViewModel(application: Application) : AndroidViewModel(application)
 
     fun clearHistory() = viewModelScope.launch { DownloadManager.repo.clearHistory() }
 
-    fun setBookmarksVisible(value: Boolean) { showBookmarks = value }
-    fun setHistoryVisible(value: Boolean) { showHistory = value }
 
     fun toggleIncognito() = viewModelScope.launch {
         DownloadManager.settings.update { it.copy(incognito = !it.incognito) }

@@ -115,7 +115,7 @@ fun DownloadsScreen(viewModel: DownloadsViewModel = viewModel()) {
                         SortMode.entries.forEach { mode ->
                             DropdownMenuItem(
                                 text = { Text(mode.name.replace('_', ' ')) },
-                                onClick = { viewModel.setSort(mode); sortExpanded = false }
+                                onClick = { viewModel.sortMode = mode; sortExpanded = false }
                             )
                         }
                     }
@@ -171,14 +171,14 @@ fun DownloadsScreen(viewModel: DownloadsViewModel = viewModel()) {
         Column(Modifier.fillMaxSize().padding(padding)) {
             OutlinedTextField(
                 value = query,
-                onValueChange = { viewModel.setQuery(it) },
+                onValueChange = { viewModel.query = it },
                 label = { Text("Search downloads") },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp)
             )
             TabRow(selectedTabIndex = tab) {
                 TABS.forEachIndexed { index, label ->
-                    Tab(selected = tab == index, onClick = { viewModel.setTab(index) }) {
+                    Tab(selected = tab == index, onClick = { viewModel.tab = index }) {
                         Text(label, modifier = Modifier.padding(8.dp))
                     }
                 }

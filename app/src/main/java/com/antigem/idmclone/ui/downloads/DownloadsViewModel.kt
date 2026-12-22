@@ -31,10 +31,6 @@ class DownloadsViewModel(application: Application) : AndroidViewModel(applicatio
     var tab by mutableStateOf(0)
     var sortMode by mutableStateOf(SortMode.DATE_DESC)
 
-    fun setQuery(value: String) { query = value }
-    fun setTab(value: Int) { tab = value }
-    fun setSort(value: SortMode) { sortMode = value }
-
     fun add(url: String, fileName: String?, referer: String?, headers: String?, parts: Int) {
         val trimmed = url.trim()
         if (trimmed.isBlank()) return
