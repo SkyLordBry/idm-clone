@@ -58,7 +58,7 @@ fun BrowserScreen(viewModel: BrowserViewModel = viewModel()) {
         Row(Modifier.fillMaxWidth().padding(8.dp)) {
             OutlinedTextField(
                 value = address,
-                onValueChange = { viewModel.addressBar =it) },
+                onValueChange = { viewModel.addressBar = it },
                 modifier = Modifier.weight(1f),
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(
@@ -103,10 +103,10 @@ fun BrowserScreen(viewModel: BrowserViewModel = viewModel()) {
             IconButton(onClick = { viewModel.home() }) { Icon(Icons.Default.Home, "Home") }
             IconButton(onClick = { viewModel.newTab() }) { Icon(Icons.Default.Add, "New tab") }
             IconButton(onClick = { viewModel.addBookmark() }) { Icon(Icons.Default.Save, "Bookmark") }
-            IconButton(onClick = { viewModel.showBookmarks =true) }) {
+            IconButton(onClick = { viewModel.showBookmarks = true }) {
                 Icon(Icons.Default.Save, "Bookmarks")
             }
-            IconButton(onClick = { viewModel.showHistory =true) }) {
+            IconButton(onClick = { viewModel.showHistory = true }) {
                 Icon(Icons.Default.History, "History")
             }
             IconButton(onClick = { viewModel.toggleIncognito() }) {
@@ -117,7 +117,7 @@ fun BrowserScreen(viewModel: BrowserViewModel = viewModel()) {
 
     if (viewModel.showBookmarks) {
         AlertDialog(
-            onDismissRequest = { viewModel.showBookmarks =false) },
+            onDismissRequest = { viewModel.showBookmarks = false },
             title = { Text("Bookmarks") },
             text = {
                 LazyColumn {
@@ -126,7 +126,7 @@ fun BrowserScreen(viewModel: BrowserViewModel = viewModel()) {
                             TextButton(
                                 onClick = {
                                     viewModel.load(bookmark.url)
-                                    viewModel.showBookmarks =false)
+                                    viewModel.showBookmarks = false
                                 },
                                 modifier = Modifier.weight(1f)
                             ) { Text(bookmark.title) }
@@ -138,14 +138,14 @@ fun BrowserScreen(viewModel: BrowserViewModel = viewModel()) {
                 }
             },
             confirmButton = {
-                TextButton(onClick = { viewModel.showBookmarks =false) }) { Text("Close") }
+                TextButton(onClick = { viewModel.showBookmarks = false }) { Text("Close") }
             }
         )
     }
 
     if (viewModel.showHistory) {
         AlertDialog(
-            onDismissRequest = { viewModel.showHistory =false) },
+            onDismissRequest = { viewModel.showHistory = false },
             title = {
                 Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                     Text("History", modifier = Modifier.weight(1f))
@@ -158,7 +158,7 @@ fun BrowserScreen(viewModel: BrowserViewModel = viewModel()) {
                         TextButton(
                             onClick = {
                                 viewModel.load(entry.url)
-                                viewModel.showHistory =false)
+                                viewModel.showHistory = false
                             },
                             modifier = Modifier.fillMaxWidth()
                         ) { Text(entry.title.take(60)) }
@@ -166,7 +166,7 @@ fun BrowserScreen(viewModel: BrowserViewModel = viewModel()) {
                 }
             },
             confirmButton = {
-                TextButton(onClick = { viewModel.showHistory =false) }) { Text("Close") }
+                TextButton(onClick = { viewModel.showHistory = false }) { Text("Close") }
             }
         )
     }
