@@ -30,6 +30,6 @@ class DownloadRepository(private val db: AppDatabase) {
     suspend fun clearHistory() = browser.clearHistory()
 
     fun observeSchedules(): Flow<List<ScheduleEntity>> = schedules.observeSchedules()
-    suspend fun addSchedule(item: ScheduleEntity) = schedules.insert(item)
+    suspend fun addSchedule(item: ScheduleEntity): Long = schedules.insert(item)
     suspend fun deleteSchedule(item: ScheduleEntity) = schedules.delete(item)
 }

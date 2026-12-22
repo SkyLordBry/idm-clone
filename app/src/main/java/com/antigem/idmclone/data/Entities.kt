@@ -1,7 +1,6 @@
 package com.antigem.idmclone.data
 
 import androidx.room.Entity
-import androidx.room.Ignore
 import androidx.room.PrimaryKey
 import com.antigem.idmclone.util.Status
 
@@ -28,11 +27,9 @@ data class DownloadEntity(
     val createdAt: Long = System.currentTimeMillis(),
     val finishedAt: Long? = null
 ) {
-    @Ignore
     val progress: Float
         get() = if (totalBytes > 0) (downloadedBytes.toFloat() / totalBytes).coerceIn(0f, 1f) else 0f
 
-    @Ignore
     val isActive: Boolean get() = status in Status.ACTIVE
 }
 

@@ -71,7 +71,7 @@ interface ScheduleDao {
     fun observeSchedules(): Flow<List<ScheduleEntity>>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insert(item: ScheduleEntity)
+    suspend fun insert(item: ScheduleEntity): Long
 
     @Delete
     suspend fun delete(item: ScheduleEntity)

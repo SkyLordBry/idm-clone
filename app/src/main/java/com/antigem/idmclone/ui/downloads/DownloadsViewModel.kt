@@ -4,6 +4,9 @@ import android.app.Application
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.core.content.FileProvider
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
@@ -24,9 +27,9 @@ class DownloadsViewModel(application: Application) : AndroidViewModel(applicatio
     val settings = DownloadManager.settings.flow
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
-    var query by androidx.compose.runtime.mutableStateOf("")
-    var tab by androidx.compose.runtime.mutableStateOf(0)
-    var sortMode by androidx.compose.runtime.mutableStateOf(SortMode.DATE_DESC)
+    var query by mutableStateOf("")
+    var tab by mutableStateOf(0)
+    var sortMode by mutableStateOf(SortMode.DATE_DESC)
 
     fun setQuery(value: String) { query = value }
     fun setTab(value: Int) { tab = value }
